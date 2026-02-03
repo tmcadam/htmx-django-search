@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search</title>
+    <link rel="stylesheet" href="{% static 'search/styles.css' %}">
+    <script src="https://unpkg.com/htmx.org@1.9.3"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Search</h1>
+        <form id="search-form" method="GET" action="{% url 'search_results' %}">
+            <input type="text" name="query" id="search-input" placeholder="Type to search..." 
+                   hx-get="{% url 'search_results' %}" 
+                   hx-target="#results" 
+                   hx-trigger="keyup changed delay:500ms">
+        </form>
+        <div id="results">
+            <!-- Search results will be injected here -->
+        </div>
+    </div>
+    <script src="{% static 'search/main.js' %}"></script>
+</body>
+</html>
